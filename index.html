@@ -3,133 +3,208 @@
 &lt;head&gt;
     &lt;meta charset="UTF-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;Job Application Agent - MVP Dashboard&lt;/title&gt;
+    &lt;title&gt;Job Application Agent - Phase 1 Dashboard&lt;/title&gt;
     &lt;style&gt;
+        :root { --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a; --danger: #dc2626; --warning: #f59e0b; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0; --radius: 12px; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
-        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; }
-        .header h1 { font-size: 1.5rem; }
-        .header .badge { background: #e74c3c; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-        .notice { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
-        .notice h3 { color: #856404; margin-bottom: 8px; }
-        .notice ul { margin-left: 20px; color: #856404; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #1e293b, #334155); color: white; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .header h1 { font-size: 1.5rem; display: flex; align-items: center; gap: 8px; }
+        .header .badge { background: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+        .notice { background: #fefce8; border: 1px solid #fbbf24; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; }
+        .notice h3 { color: #92400e; margin-bottom: 8px; font-size: 1rem; }
+        .notice p, .notice li { color: #78350f; font-size: 0.875rem; }
+        .notice ul { margin-left: 20px; margin-top: 8px; }
         .notice li { margin-bottom: 4px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: var(--card); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+        .stat-card .number { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .stat-card .label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
-        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .card h2 { font-size: 1.2rem; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #3498db; color: #2c3e50; }
-        .card h3 { font-size: 1rem; margin-bottom: 12px; color: #555; }
+        .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+        .card h2 { font-size: 1.15rem; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--primary); color: var(--text); }
         .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #555; }
-        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; }
-        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,0.1); }
-        .btn { padding: 10px 20px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
-        .btn:hover { opacity: 0.85; }
-        .btn-primary { background: #3498db; color: white; }
-        .btn-success { background: #27ae60; color: white; }
-        .btn-danger { background: #e74c3c; color: white; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+        .form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: var(--card); transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .preset-btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+        .preset-btn:hover, .preset-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { background: var(--bg); }
+        .filters-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .results-section { margin-top: 24px; }
+        .job-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; transition: box-shadow 0.2s; }
+        .job-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .job-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .job-card h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+        .job-card .company { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+        .job-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .job-meta span { font-size: 0.8rem; padding: 3px 10px; background: var(--bg); border-radius: 12px; color: var(--text-muted); }
+        .job-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .job-tags .tag { font-size: 0.75rem; padding: 2px 8px; background: #eff6ff; color: var(--primary); border-radius: 10px; }
+        .match-score { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .match-high { background: #dcfce7; color: #166534; }
+        .match-medium { background: #fef3c7; color: #92400e; }
+        .match-low { background: #fee2e2; color: #991b1b; }
+        .job-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .source-link { font-size: 0.8rem; color: var(--primary); text-decoration: none; font-weight: 500; }
+        .source-link:hover { text-decoration: underline; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.9rem; }
-        th { background: #f8f9fa; font-weight: 600; color: #555; }
-        .status { padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
-        .status-applied { background: #d4edda; color: #155724; }
-        .status-pending { background: #fff3cd; color: #856404; }
-        .status-interview { background: #cce5ff; color: #004085; }
-        .status-rejected { background: #f8d7da; color: #721c24; }
-        .status-saved { background: #e2e3e5; color: #383d41; }
-        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-        .stat-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .stat-card .number { font-size: 2rem; font-weight: bold; color: #3498db; }
-        .stat-card .label { font-size: 0.85rem; color: #888; margin-top: 4px; }
-        .empty-state { text-align: center; padding: 30px; color: #999; }
-        .empty-state p { margin-top: 8px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+        th { background: var(--bg); font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.3px; }
+        .status { padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; display: inline-block; }
+        .status-saved { background: #e2e8f0; color: #475569; }
+        .status-applied { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-interview { background: #dbeafe; color: #1e40af; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .status-offer { background: #fae8ff; color: #86198f; }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state p { margin-top: 8px; font-size: 0.9rem; }
         .full-width { grid-column: 1 / -1; }
-        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+        .loading { text-align: center; padding: 40px; color: var(--text-muted); }
+        .spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .error-msg { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem; }
+        .source-search-links { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .source-search-links h4 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+        .source-search-links a { display: inline-block; margin-right: 12px; margin-bottom: 8px; font-size: 0.8rem; color: var(--primary); text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; }
+        .source-search-links a:hover { background: #eff6ff; border-color: var(--primary); }
+        .visa-unknown { color: var(--warning); font-style: italic; }
+        .tab-bar { display: flex; gap: 0; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+        .tab-btn { padding: 10px 20px; border: none; background: none; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } .filters-row { grid-template-columns: 1fr; } .header { padding: 16px 20px; } .container { padding: 16px; } }
+        @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
     &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;div class="header"&gt;
-        &lt;h1&gt;&#x1F4BC; Job Application Agent&lt;/h1&gt;
-        &lt;span class="badge"&gt;MVP &amp;mdash; Static Demo&lt;/span&gt;
+    &lt;div class="header" role="banner"&gt;
+        &lt;h1&gt;&lt;span aria-hidden="true"&gt;&#x1F4BC;&lt;/span&gt; Job Application Agent&lt;/h1&gt;
+        &lt;span class="badge"&gt;Phase 1 &amp;mdash; Live Search&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class="container"&gt;
-        &lt;div class="notice"&gt;
-            &lt;h3&gt;&#x26A0;&#xFE0F; Planned Integrations (Not Yet Connected)&lt;/h3&gt;
-            &lt;p&gt;The following integrations are planned but are &lt;strong&gt;not connected yet&lt;/strong&gt; in this MVP static demo:&lt;/p&gt;
+        &lt;div class="notice" role="alert"&gt;
+            &lt;h3&gt;&amp;#x26A0;&amp;#xFE0F; Important Notices&lt;/h3&gt;
             &lt;ul&gt;
-                &lt;li&gt;&#x1F50D; &lt;strong&gt;Live Job-Board Search&lt;/strong&gt; &amp;mdash; Automated searching across job boards (Indeed, LinkedIn, etc.)&lt;/li&gt;
-                &lt;li&gt;&#x1F916; &lt;strong&gt;AI CV/Resume Tailoring&lt;/strong&gt; &amp;mdash; AI-powered resume customization for each application&lt;/li&gt;
-                &lt;li&gt;&#x1F4E7; &lt;strong&gt;Gmail Integration&lt;/strong&gt; &amp;mdash; Auto-send application emails and follow-ups&lt;/li&gt;
-                &lt;li&gt;&#x1F517; &lt;strong&gt;LinkedIn Integration&lt;/strong&gt; &amp;mdash; Connect and apply via LinkedIn&lt;/li&gt;
-                &lt;li&gt;&#x1F4CA; &lt;strong&gt;Google Sheets Integration&lt;/strong&gt; &amp;mdash; Track applications in Google Sheets&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;Public job APIs have incomplete data.&lt;/strong&gt; Salary and visa sponsorship information is often missing. Fields marked &lt;span class="visa-unknown"&gt;"Unknown"&lt;/span&gt; mean the source did not provide evidence.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;No applications are submitted automatically.&lt;/strong&gt; This tool only helps you search, track, and manage your job applications. You must apply manually on the source website.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;No fabricated listings.&lt;/strong&gt; All results come directly from public APIs (Arbeitnow, Remotive). If an API is unavailable, source search links are provided as fallback.&lt;/li&gt;
             &lt;/ul&gt;
         &lt;/div&gt;
-
-        &lt;div class="stats"&gt;
-            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Saved Jobs&lt;/div&gt;&lt;/div&gt;
-            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Applied&lt;/div&gt;&lt;/div&gt;
-            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Interviews&lt;/div&gt;&lt;/div&gt;
-            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Rejected&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="stats" role="region" aria-label="Statistics"&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number" id="statResults"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Results Found&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number" id="statSaved"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Saved Jobs&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number" id="statApplied"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Applied&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number" id="statInterview"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Interviews&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
-
         &lt;div class="grid"&gt;
             &lt;div class="card"&gt;
-                &lt;h2&gt;&#x1F50D; Job Search Criteria&lt;/h2&gt;
-                &lt;form id="searchForm"&gt;
+                &lt;h2&gt;&amp;#x1F50D; Job Search&lt;/h2&gt;
+                &lt;div class="presets" role="group" aria-label="Role presets"&gt;
+                    &lt;button type="button" class="preset-btn active" data-role="Business Analyst" data-keywords="business analyst requirements stakeholder"&gt;Business Analyst&lt;/button&gt;
+                    &lt;button type="button" class="preset-btn" data-role="Data Analyst" data-keywords="data analyst SQL python visualization"&gt;Data Analyst&lt;/button&gt;
+                    &lt;button type="button" class="preset-btn" data-role="AI/LLM Analyst" data-keywords="AI analyst LLM machine learning NLP"&gt;AI/LLM Analyst&lt;/button&gt;
+                    &lt;button type="button" class="preset-btn" data-role="Operations Analyst" data-keywords="operations analyst process improvement supply chain"&gt;Operations Analyst&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;form id="searchForm" aria-label="Job search form"&gt;
                     &lt;div class="form-group"&gt;
-                        &lt;label for="jobTitle"&gt;Job Title / Keywords&lt;/label&gt;
-                        &lt;input type="text" id="jobTitle" placeholder="e.g. Software Engineer, Data Analyst"&gt;
+                        &lt;label for="keyword"&gt;Keyword&lt;/label&gt;
+                        &lt;input type="text" id="keyword" placeholder="e.g. Data Analyst, Business Intelligence" aria-required="true"&gt;
                     &lt;/div&gt;
-                    &lt;div class="form-group"&gt;
-                        &lt;label for="location"&gt;Location&lt;/label&gt;
-                        &lt;input type="text" id="location" placeholder="e.g. Remote, New York, Bengaluru"&gt;
+                    &lt;div class="filters-row"&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="location"&gt;Location&lt;/label&gt;
+                            &lt;input type="text" id="location" placeholder="e.g. Remote, India, New York" value=""&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="experience"&gt;Experience Level&lt;/label&gt;
+                            &lt;select id="experience"&gt;
+                                &lt;option value=""&gt;Any&lt;/option&gt;
+                                &lt;option value="entry"&gt;Fresher / Entry Level&lt;/option&gt;
+                                &lt;option value="mid"&gt;1-3 Years&lt;/option&gt;
+                                &lt;option value="senior"&gt;3-5 Years&lt;/option&gt;
+                                &lt;option value="lead"&gt;5-10 Years&lt;/option&gt;
+                                &lt;option value="director"&gt;10+ Years&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
                     &lt;/div&gt;
-                    &lt;div class="form-group"&gt;
-                        &lt;label for="experience"&gt;Experience Level&lt;/label&gt;
-                        &lt;select id="experience"&gt;
-                            &lt;option value=""&gt;Select level&lt;/option&gt;
-                            &lt;option&gt;Fresher / Entry Level&lt;/option&gt;
-                            &lt;option&gt;1-3 Years&lt;/option&gt;
-                            &lt;option&gt;3-5 Years&lt;/option&gt;
-                            &lt;option&gt;5-10 Years&lt;/option&gt;
-                            &lt;option&gt;10+ Years&lt;/option&gt;
-                        &lt;/select&gt;
+                    &lt;div class="filters-row"&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="jobType"&gt;Job Type&lt;/label&gt;
+                            &lt;select id="jobType"&gt;
+                                &lt;option value=""&gt;Any&lt;/option&gt;
+                                &lt;option value="full-time"&gt;Full-time&lt;/option&gt;
+                                &lt;option value="part-time"&gt;Part-time&lt;/option&gt;
+                                &lt;option value="contract"&gt;Contract&lt;/option&gt;
+                                &lt;option value="internship"&gt;Internship&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="remoteType"&gt;Work Mode&lt;/label&gt;
+                            &lt;select id="remoteType"&gt;
+                                &lt;option value=""&gt;Any&lt;/option&gt;
+                                &lt;option value="remote"&gt;Remote Only&lt;/option&gt;
+                                &lt;option value="hybrid"&gt;Hybrid&lt;/option&gt;
+                                &lt;option value="onsite"&gt;On-site&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
                     &lt;/div&gt;
-                    &lt;div class="form-group"&gt;
-                        &lt;label for="jobType"&gt;Job Type&lt;/label&gt;
-                        &lt;select id="jobType"&gt;
-                            &lt;option value=""&gt;Select type&lt;/option&gt;
-                            &lt;option&gt;Full-time&lt;/option&gt;
-                            &lt;option&gt;Part-time&lt;/option&gt;
-                            &lt;option&gt;Contract&lt;/option&gt;
-                            &lt;option&gt;Internship&lt;/option&gt;
-                            &lt;option&gt;Remote&lt;/option&gt;
-                        &lt;/select&gt;
+                    &lt;div class="filters-row"&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="minSalary"&gt;Min Monthly Salary (INR &amp;#x20B9;)&lt;/label&gt;
+                            &lt;input type="number" id="minSalary" placeholder="e.g. 50000" min="0" step="5000"&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="visaSponsor"&gt;Visa Sponsorship&lt;/label&gt;
+                            &lt;select id="visaSponsor"&gt;
+                                &lt;option value=""&gt;Any / Unknown&lt;/option&gt;
+                                &lt;option value="yes"&gt;Requires Evidence&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
                     &lt;/div&gt;
-                    &lt;button type="submit" class="btn btn-primary"&gt;Search Jobs&lt;/button&gt;
+                    &lt;button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"&gt;&amp;#x1F50D; Search Jobs&lt;/button&gt;
                 &lt;/form&gt;
+                &lt;div class="source-search-links"&gt;
+                    &lt;h4&gt;&amp;#x1F517; Fallback Source Links (if APIs unavailable)&lt;/h4&gt;
+                    &lt;a href="https://www.arbeitnow.com/search" target="_blank" rel="noopener"&gt;Arbeitnow&lt;/a&gt;
+                    &lt;a href="https://remotive.com/remote-jobs" target="_blank" rel="noopener"&gt;Remotive&lt;/a&gt;
+                    &lt;a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener"&gt;LinkedIn Jobs&lt;/a&gt;
+                    &lt;a href="https://indeed.com" target="_blank" rel="noopener"&gt;Indeed&lt;/a&gt;
+                    &lt;a href="https://www.naukri.com/" target="_blank" rel="noopener"&gt;Naukri&lt;/a&gt;
+                &lt;/div&gt;
             &lt;/div&gt;
-
             &lt;div class="card"&gt;
-                &lt;h2&gt;&#x1F4CB; Application Status Tracking&lt;/h2&gt;
-                &lt;form id="statusForm"&gt;
+                &lt;h2&gt;&amp;#x1F4CB; Application Tracker&lt;/h2&gt;
+                &lt;form id="statusForm" aria-label="Add application to tracker"&gt;
                     &lt;div class="form-group"&gt;
                         &lt;label for="companyName"&gt;Company Name&lt;/label&gt;
-                        &lt;input type="text" id="companyName" placeholder="e.g. Google, TCS"&gt;
+                        &lt;input type="text" id="companyName" placeholder="e.g. Google, TCS" required&gt;
                     &lt;/div&gt;
                     &lt;div class="form-group"&gt;
                         &lt;label for="roleApplied"&gt;Role Applied For&lt;/label&gt;
-                        &lt;input type="text" id="roleApplied" placeholder="e.g. Frontend Developer"&gt;
+                        &lt;input type="text" id="roleApplied" placeholder="e.g. Business Analyst" required&gt;
                     &lt;/div&gt;
                     &lt;div class="form-group"&gt;
                         &lt;label for="appStatus"&gt;Status&lt;/label&gt;
                         &lt;select id="appStatus"&gt;
-                            &lt;option&gt;Saved&lt;/option&gt;
-                            &lt;option&gt;Applied&lt;/option&gt;
-                            &lt;option&gt;Pending&lt;/option&gt;
-                            &lt;option&gt;Interview&lt;/option&gt;
-                            &lt;option&gt;Rejected&lt;/option&gt;
-                            &lt;option&gt;Offer Received&lt;/option&gt;
+                            &lt;option value="Saved"&gt;Saved&lt;/option&gt;
+                            &lt;option value="Applied"&gt;Applied&lt;/option&gt;
+                            &lt;option value="Pending"&gt;Pending&lt;/option&gt;
+                            &lt;option value="Interview"&gt;Interview&lt;/option&gt;
+                            &lt;option value="Rejected"&gt;Rejected&lt;/option&gt;
+                            &lt;option value="Offer Received"&gt;Offer Received&lt;/option&gt;
                         &lt;/select&gt;
                     &lt;/div&gt;
                     &lt;div class="form-group"&gt;
@@ -140,44 +215,247 @@
                         &lt;label for="appNotes"&gt;Notes&lt;/label&gt;
                         &lt;input type="text" id="appNotes" placeholder="e.g. Referred by John"&gt;
                     &lt;/div&gt;
-                    &lt;button type="submit" class="btn btn-success"&gt;Track Application&lt;/button&gt;
+                    &lt;button type="submit" class="btn btn-success" style="width:100%;justify-content:center;"&gt;&amp;#x2795; Track Application&lt;/button&gt;
                 &lt;/form&gt;
             &lt;/div&gt;
         &lt;/div&gt;
-
-        &lt;div class="card full-width"&gt;
-            &lt;h2&gt;&#x1F4DD; Saved Jobs&lt;/h2&gt;
-            &lt;div class="empty-state"&gt;
-                &lt;p&gt;No saved jobs yet. Once the job-board search integration is connected, your saved jobs will appear here.&lt;/p&gt;
+        &lt;div class="card full-width results-section"&gt;
+            &lt;h2&gt;&amp;#x1F4DD; Search Results&lt;/h2&gt;
+            &lt;div id="resultsContainer"&gt;
+                &lt;div class="empty-state"&gt;&lt;p&gt;Use the search form above to find jobs from public APIs.&lt;/p&gt;&lt;/div&gt;
             &lt;/div&gt;
-            &lt;table id="savedJobsTable" style="display:none;"&gt;
-                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Job Title&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Location&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Date Saved&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-                &lt;tbody&gt;&lt;/tbody&gt;
-            &lt;/table&gt;
         &lt;/div&gt;
-
         &lt;div class="card full-width" style="margin-top:24px;"&gt;
-            &lt;h2&gt;&#x1F4C8; Application Tracker&lt;/h2&gt;
-            &lt;div class="empty-state"&gt;
-                &lt;p&gt;No applications tracked yet. Use the form above to start tracking your job applications.&lt;/p&gt;
+            &lt;div class="tab-bar" role="tablist"&gt;
+                &lt;button class="tab-btn active" data-tab="saved" role="tab" aria-selected="true"&gt;&amp;#x1F516; Saved Jobs&lt;/button&gt;
+                &lt;button class="tab-btn" data-tab="tracker" role="tab" aria-selected="false"&gt;&amp;#x1F4C8; Application Tracker&lt;/button&gt;
             &lt;/div&gt;
-            &lt;table id="appTrackerTable" style="display:none;"&gt;
-                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-                &lt;tbody&gt;&lt;/tbody&gt;
-            &lt;/table&gt;
+            &lt;div id="tab-saved" class="tab-content active" role="tabpanel"&gt;
+                &lt;div id="savedJobsEmpty" class="empty-state"&gt;&lt;p&gt;No saved jobs yet. Search and save jobs to track them here.&lt;/p&gt;&lt;/div&gt;
+                &lt;div id="savedJobsTableWrap" style="overflow-x:auto;display:none;"&gt;
+                    &lt;table id="savedJobsTable"&gt;
+                        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Location&lt;/th&gt;&lt;th&gt;Source&lt;/th&gt;&lt;th&gt;Date Saved&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                        &lt;tbody&gt;&lt;/tbody&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div id="tab-tracker" class="tab-content" role="tabpanel"&gt;
+                &lt;div id="trackerEmpty" class="empty-state"&gt;&lt;p&gt;No applications tracked yet. Use the form above to start tracking.&lt;/p&gt;&lt;/div&gt;
+                &lt;div id="trackerTableWrap" style="overflow-x:auto;display:none;"&gt;
+                    &lt;table id="appTrackerTable"&gt;
+                        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                        &lt;tbody&gt;&lt;/tbody&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
-
     &lt;script&gt;
-        // Placeholder interactivity for the static MVP
-        document.getElementById('searchForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Job-board search integration is not connected yet. This feature is planned for a future release.');
-        });
+    (function() {
+        'use strict';
+        const STORAGE_KEYS = { saved: 'ja_saved_jobs', tracker: 'ja_app_tracker' };
+        const API_CONFIG = {
+            arbeitnow: { url: 'https://www.arbeitnow.com/api/job-board-api', name: 'Arbeitnow' },
+            remotive: { url: 'https://remotive.com/api/remote-jobs', name: 'Remotive' }
+        };
+        let currentResults = [];
+        let savedJobs = JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || '[]');
+        let trackerApps = JSON.parse(localStorage.getItem(STORAGE_KEYS.tracker) || '[]');
+        function persistSaved() { localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(savedJobs)); }
+        function persistTracker() { localStorage.setItem(STORAGE_KEYS.tracker, JSON.stringify(trackerApps)); }
+        function escapeHtml(str) { if (!str) return ''; const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+        function updateStats() {
+            document.getElementById('statResults').textContent = currentResults.length;
+            document.getElementById('statSaved').textContent = savedJobs.length;
+            document.getElementById('statApplied').textContent = trackerApps.filter(a =&gt; a.status === 'Applied').length;
+            document.getElementById('statInterview').textContent = trackerApps.filter(a =&gt; a.status === 'Interview').length;
+        }
+        function computeMatchScore(job, filters) {
+            let score = 0; let maxScore = 0;
+            maxScore += 25;
+            const kw = (filters.keyword || '').toLowerCase();
+            if (kw) { const title = (job.title || '').toLowerCase(); const tags = (job.tags || []).join(' ').toLowerCase(); if (title.includes(kw) || tags.includes(kw)) score += 25; else if (kw.split(' ').some(w =&gt; title.includes(w) || tags.includes(w))) score += 15; }
+            else score += 15;
+            maxScore += 20;
+            if (filters.remoteType) { const loc = (job.location || '').toLowerCase(); const isRemote = loc.includes('remote') || job.url &amp;&amp; job.tags &amp;&amp; job.tags.some(t =&gt; t.toLowerCase().includes('remote')); if (filters.remoteType === 'remote' &amp;&amp; isRemote) score += 20; else if (filters.remoteType === 'onsite' &amp;&amp; !isRemote) score += 10; else if (!isRemote) score += 5; }
+            else score += 10;
+            maxScore += 15;
+            if (filters.location) { const loc = (job.location || '').toLowerCase(); if (loc.includes(filters.location.toLowerCase())) score += 15; else if (loc === '' || loc === 'anywhere') score += 8; }
+            else score += 8;
+            maxScore += 15;
+            if (filters.experience) { const tags = (job.tags || []).join(' ').toLowerCase(); const title = (job.title || '').toLowerCase(); if (filters.experience === 'entry' &amp;&amp; (tags.includes('junior') || tags.includes('entry') || tags.includes('intern') || title.includes('junior'))) score += 15; else if (filters.experience === 'senior' &amp;&amp; (tags.includes('senior') || title.includes('senior'))) score += 15; else if (filters.experience === 'mid') score += 10; else score += 5; }
+            else score += 8;
+            maxScore += 10;
+            if (filters.jobType) { const tags = (job.tags || []).join(' ').toLowerCase(); if (tags.includes(filters.jobType.replace('-', ' ')) || tags.includes(filters.jobType)) score += 10; else score += 3; }
+            else score += 5;
+            maxScore += 10;
+            if (filters.visaSponsor === 'yes') { const desc = (job.description || '').toLowerCase(); const tags = (job.tags || []).join(' ').toLowerCase(); if (desc.includes('visa sponsorship') || desc.includes('visa support') || tags.includes('visa') || tags.includes('sponsorship')) score += 10; else score += 0; }
+            else score += 5;
+            maxScore += 5;
+            if (filters.minSalary &gt; 0) { if (job.salary &amp;&amp; job.salary &gt;= filters.minSalary) score += 5; else score += 0; }
+            else score += 3;
+            return Math.round((score / maxScore) * 100);
+        }
+        function getMatchClass(score) { if (score &gt;= 70) return 'match-high'; if (score &gt;= 40) return 'match-medium'; return 'match-low'; }
+        function isJobSaved(jobId) { return savedJobs.some(j =&gt; j.id === jobId); }
+        function toggleSave(jobId) {
+            if (isJobSaved(jobId)) { savedJobs = savedJobs.filter(j =&gt; j.id !== jobId); }
+            else { const job = currentResults.find(j =&gt; j.id === jobId); if (job) { job.savedAt = new Date().toISOString(); savedJobs.push(job); } }
+            persistSaved(); updateStats(); renderSavedJobs(); renderResults();
+        }
+        async function fetchJobs(filters) {
+            const results = []; const errors = [];
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '&lt;div class="loading"&gt;&lt;div class="spinner"&gt;&lt;/div&gt;&lt;p&gt;Searching jobs from public APIs...&lt;/p&gt;&lt;/div&gt;';
+            const promises = [];
+            const searchQuery = encodeURIComponent(filters.keyword || '');
+            promises.push(
+                fetch(API_CONFIG.arbeitnow.url + '/search?q=' + searchQuery + '&amp;page=1')
+                    .then(r =&gt; { if (!r.ok) throw new Error('Arbeitnow API returned ' + r.status); return r.json(); })
+                    .then(data =&gt; {
+                        const jobs = (data.data || []).slice(0, 30).map(j =&gt; ({
+                            id: 'an_' + (j.slug || j.id || Math.random().toString(36).substr(2,9)),
+                            title: j.title || 'Untitled',
+                            company: j.company_name || 'Unknown',
+                            location: j.location || 'Unknown',
+                            source: 'Arbeitnow',
+                            url: j.url || '',
+                            date: j.created_at || '',
+                            tags: j.tags || [],
+                            description: j.description || '',
+                            type: j.type || '',
+                            salary: null
+                        }));
+                        return jobs;
+                    })
+                    .catch(e =&gt; { errors.push('Arbeitnow: ' + e.message); return []; })
+            );
+            promises.push(
+                fetch(API_CONFIG.remotive.url + '?search=' + searchQuery)
+                    .then(r =&gt; { if (!r.ok) throw new Error('Remotive API returned ' + r.status); return r.json(); })
+                    .then(data =&gt; {
+                        const jobs = (data.jobs || []).slice(0, 30).map(j =&gt; ({
+                            id: 'rm_' + (j.id || Math.random().toString(36).substr(2,9)),
+                            title: j.title || 'Untitled',
+                            company: j.candidate_required_location ? j.company || 'Unknown' : j.company || 'Unknown',
+                            location: j.candidate_required_location || 'Remote',
+                            source: 'Remotive',
+                            url: j.url || '',
+                            date: j.publication_date || '',
+                            tags: (j.tags || []).slice(0, 5),
+                            description: (j.description || '').replace(/&lt;[^&gt;]*&gt;/g, '').substring(0, 300),
+                            type: j.employment_type || '',
+                            salary: j.salary || null
+                        }));
+                        return jobs;
+                    })
+                    .catch(e =&gt; { errors.push('Remotive: ' + e.message); return []; })
+            );
+            const resultsArrays = await Promise.allSettled(promises);
+            resultsArrays.forEach(r =&gt; { if (r.status === 'fulfilled' &amp;&amp; r.value) results.push(...r.value); });
+            results.sort((a, b) =&gt; { const sa = computeMatchScore(a, filters); const sb = computeMatchScore(b, filters); return sb - sa; });
+            currentResults = results.slice(0, 50);
+            renderResults(errors);
+            updateStats();
+        }
+        function renderResults(errors) {
+            const container = document.getElementById('resultsContainer');
+            if (currentResults.length === 0) {
+                container.innerHTML = '&lt;div class="empty-state"&gt;&lt;p&gt;No job listings found. Try different keywords or check the source links below.&lt;/p&gt;&lt;/div&gt;';
+                if (errors &amp;&amp; errors.length &gt; 0) { container.innerHTML += errors.map(e =&gt; '&lt;div class="error-msg"&gt;&amp;#x274C; ' + escapeHtml(e) + '&lt;/div&gt;').join(''); }
+                return;
+            }
+            let html = '';
+            if (errors &amp;&amp; errors.length &gt; 0) { html += errors.map(e =&gt; '&lt;div class="error-msg"&gt;&amp;#x274C; ' + escapeHtml(e) + '&lt;/div&gt;').join(''); }
+            currentResults.forEach(job =&gt; {
+                const score = computeMatchScore(job, getCurrentFilters());
+                const saved = isJobSaved(job.id);
+                const visaText = getVisaInfo(job);
+                const salaryText = job.salary ? escapeHtml(job.salary) : '&lt;span class="visa-unknown"&gt;Not provided&lt;/span&gt;';
+                html += '&lt;div class="job-card"&gt;';
+                html += '&lt;div class="job-card-header"&gt;&lt;div&gt;&lt;h3&gt;' + escapeHtml(job.title) + '&lt;/h3&gt;&lt;span class="company"&gt;' + escapeHtml(job.company) + '&lt;/span&gt;&lt;/div&gt;';
+                html += '&lt;span class="match-score ' + getMatchClass(score) + '"&gt;&amp;#x1F3AF; ' + score + '% Match&lt;/span&gt;&lt;/div&gt;';
+                html += '&lt;div class="job-meta"&gt;';
+                html += '&lt;span&gt;&amp;#x1F4CD; ' + escapeHtml(job.location) + '&lt;/span&gt;';
+                html += '&lt;span&gt;&amp;#x1F310; ' + escapeHtml(job.source) + '&lt;/span&gt;';
+                if (job.date) html += '&lt;span&gt;&amp;#x1F4C5; ' + escapeHtml(job.date.split('T')[0]) + '&lt;/span&gt;';
+                if (job.type) html += '&lt;span&gt;&amp;#x1F4BC; ' + escapeHtml(job.type) + '&lt;/span&gt;';
+                html += '&lt;span&gt;&amp;#x1F4B0; ' + salaryText + '&lt;/span&gt;';
+                html += '&lt;span&gt;&amp;#x1F6C2; ' + visaText + '&lt;/span&gt;';
+                html += '&lt;/div&gt;';
+                if (job.tags &amp;&amp; job.tags.length &gt; 0) { html += '&lt;div class="job-tags"&gt;' + job.tags.slice(0, 6).map(t =&gt; '&lt;span class="tag"&gt;' + escapeHtml(t) + '&lt;/span&gt;').join('') + '&lt;/div&gt;'; }
+                html += '&lt;div class="job-actions"&gt;';
+                html += '&lt;button class="btn btn-sm ' + (saved ? 'btn-danger' : 'btn-primary') + '" onclick="toggleSave(\'' + job.id + '\')"&gt;' + (saved ? '&amp;#x274C; Unsave' : '&amp;#x1F516; Save') + '&lt;/button&gt;';
+                if (job.url) html += '&lt;a href="' + escapeHtml(job.url) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline"&gt;&amp;#x1F517; View Source&lt;/a&gt;';
+                html += '&lt;/div&gt;&lt;/div&gt;';
+            });
+            container.innerHTML = html;
+        }
+        function getVisaInfo(job) {
+            const desc = (job.description || '').toLowerCase();
+            const tags = (job.tags || []).join(' ').toLowerCase();
+            if (desc.includes('visa sponsorship') || desc.includes('visa support') || tags.includes('visa') || tags.includes('sponsorship')) return 'Sponsorship mentioned';
+            if (desc.includes('no visa') || desc.includes('must have right to work')) return 'No sponsorship';
+            return '&lt;span class="visa-unknown"&gt;Unknown&lt;/span&gt;';
+        }
+        function getCurrentFilters() {
+            return {
+                keyword: document.getElementById('keyword').value.trim(),
+                location: document.getElementById('location').value.trim(),
+                experience: document.getElementById('experience').value,
+                jobType: document.getElementById('jobType').value,
+                remoteType: document.getElementById('remoteType').value,
+                minSalary: parseInt(document.getElementById('minSalary').value) || 0,
+                visaSponsor: document.getElementById('visaSponsor').value
+            };
+        }
+        function renderSavedJobs() {
+            const wrap = document.getElementById('savedJobsTableWrap');
+            const empty = document.getElementById('savedJobsEmpty');
+            const tbody = document.querySelector('#savedJobsTable tbody');
+            if (savedJobs.length === 0) { wrap.style.display = 'none'; empty.style.display = 'block'; return; }
+            wrap.style.display = 'block'; empty.style.display = 'none';
+ tbody.innerHTML = savedJobs.map((j, i) =&gt; '&lt;tr&gt;&lt;td&gt;' + (i+1) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(j.title) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(j.company) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(j.location) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(j.source) + '&lt;/td&gt;&lt;td&gt;' + (j.savedAt ? new Date(j.savedAt).toLocaleDateString() : 'N/A') + '&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="removeSaved(' + i + ')"&gt;Remove&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;').join('');
+        }
+        function renderTracker() {
+            const wrap = document.getElementById('trackerTableWrap');
+            const empty = document.getElementById('trackerEmpty');
+            const tbody = document.querySelector('#appTrackerTable tbody');
+            if (trackerApps.length === 0) { wrap.style.display = 'none'; empty.style.display = 'block'; return; }
+            wrap.style.display = 'block'; empty.style.display = 'none';
+ tbody.innerHTML = trackerApps.map((a, i) =&gt; '&lt;tr&gt;&lt;td&gt;' + (i+1) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(a.company) + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(a.role) + '&lt;/td&gt;&lt;td&gt;&lt;select class="status-select" onchange="updateAppStatus(' + i + ', this.value)" style="padding:4px 8px;border-radius:8px;border:1px solid #e2e8f0;font-size:0.8rem;"&gt;' + ['Saved','Applied','Pending','Interview','Rejected','Offer Received'].map(s =&gt; '&lt;option value="' + s + '"' + (s === a.status ? ' selected' : '') + '&gt;' + s + '&lt;/option&gt;').join('') + '&lt;/select&gt;&lt;/td&gt;&lt;td&gt;' + (a.date || 'N/A') + '&lt;/td&gt;&lt;td&gt;' + escapeHtml(a.notes || '') + '&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="removeApp(' + i + ')"&gt;Remove&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;').join('');
+        }
+        window.toggleSave = toggleSave;
+        window.removeSaved = function(idx) { savedJobs.splice(idx, 1); persistSaved(); renderSavedJobs(); renderResults(); updateStats(); };
+        window.removeApp = function(idx) { trackerApps.splice(idx, 1); persistTracker(); renderTracker(); updateStats(); };
+        window.updateAppStatus = function(idx, newStatus) { trackerApps[idx].status = newStatus; persistTracker(); renderTracker(); updateStats(); };
+        document.getElementById('searchForm').addEventListener('submit', function(e) { e.preventDefault(); fetchJobs(getCurrentFilters()); });
         document.getElementById('statusForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Application tracking will be fully functional once integrations are connected. This is a static MVP demo.');
+            const company = document.getElementById('companyName').value.trim();
+            const role = document.getElementById('roleApplied').value.trim();
+            if (!company || !role) return;
+            trackerApps.push({ company, role, status: document.getElementById('appStatus').value, date: document.getElementById('appDate').value, notes: document.getElementById('appNotes').value.trim(), addedAt: new Date().toISOString() });
+            persistTracker(); renderTracker(); updateStats();
+            document.getElementById('statusForm').reset();
         });
+ document.querySelectorAll('.preset-btn').forEach(btn =&gt; {
+            btn.addEventListener('click', function() {
+ document.querySelectorAll('.preset-btn').forEach(b =&gt; b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('keyword').value = this.dataset.keywords || this.dataset.role;
+            });
+        });
+ document.querySelectorAll('.tab-btn').forEach(btn =&gt; {
+            btn.addEventListener('click', function() {
+ document.querySelectorAll('.tab-btn').forEach(b =&gt; { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+ document.querySelectorAll('.tab-content').forEach(c =&gt; c.classList.remove('active'));
+                this.classList.add('active'); this.setAttribute('aria-selected', 'true');
+                document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+            });
+        });
+        renderSavedJobs(); renderTracker(); updateStats();
+    })();
     &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
