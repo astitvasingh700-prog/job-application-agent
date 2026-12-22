@@ -12,6 +12,27 @@ This is a **first deployable MVP** — a static web application with a clean das
 - **LinkedIn Integration** — Connect and apply via LinkedIn — Not connected
 - **Google Sheets Integration** — Track applications in Google Sheets — Not connected
 
+> **Note:** Actual automated job-board search and application submission are **not implemented yet**. The current app is a static MVP dashboard only.
+
+## Approved Target Roles
+
+The following four roles are approved as target positions:
+
+1. **Business Analyst**
+2. **Data Analyst**
+3. **AI/LLM Analyst**
+4. **Operations Analyst**
+
+## Starting Search Filters
+
+| Filter | Value |
+|--------|-------|
+| Monthly Salary Target | INR 70,000 – 90,000 |
+| Geography | Global opportunities |
+| Visa Sponsorship | Required |
+| Work Mode | Hybrid or Remote preferred |
+| Availability | Immediate |
+
 ## Features (MVP)
 
 - **Job Search Criteria Dashboard** — Define job title, location, experience level, and job type
