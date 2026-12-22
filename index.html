@@ -1,0 +1,183 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Job Application Agent - MVP Dashboard&lt;/title&gt;
+    &lt;style&gt;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; }
+        .header h1 { font-size: 1.5rem; }
+        .header .badge { background: #e74c3c; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .notice { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
+        .notice h3 { color: #856404; margin-bottom: 8px; }
+        .notice ul { margin-left: 20px; color: #856404; }
+        .notice li { margin-bottom: 4px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h2 { font-size: 1.2rem; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #3498db; color: #2c3e50; }
+        .card h3 { font-size: 1rem; margin-bottom: 12px; color: #555; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #555; }
+        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,0.1); }
+        .btn { padding: 10px 20px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        th { background: #f8f9fa; font-weight: 600; color: #555; }
+        .status { padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+        .status-applied { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-interview { background: #cce5ff; color: #004085; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        .status-saved { background: #e2e3e5; color: #383d41; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-card .number { font-size: 2rem; font-weight: bold; color: #3498db; }
+        .stat-card .label { font-size: 0.85rem; color: #888; margin-top: 4px; }
+        .empty-state { text-align: center; padding: 30px; color: #999; }
+        .empty-state p { margin-top: 8px; }
+        .full-width { grid-column: 1 / -1; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="header"&gt;
+        &lt;h1&gt;&#x1F4BC; Job Application Agent&lt;/h1&gt;
+        &lt;span class="badge"&gt;MVP &amp;mdash; Static Demo&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="container"&gt;
+        &lt;div class="notice"&gt;
+            &lt;h3&gt;&#x26A0;&#xFE0F; Planned Integrations (Not Yet Connected)&lt;/h3&gt;
+            &lt;p&gt;The following integrations are planned but are &lt;strong&gt;not connected yet&lt;/strong&gt; in this MVP static demo:&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&#x1F50D; &lt;strong&gt;Live Job-Board Search&lt;/strong&gt; &amp;mdash; Automated searching across job boards (Indeed, LinkedIn, etc.)&lt;/li&gt;
+                &lt;li&gt;&#x1F916; &lt;strong&gt;AI CV/Resume Tailoring&lt;/strong&gt; &amp;mdash; AI-powered resume customization for each application&lt;/li&gt;
+                &lt;li&gt;&#x1F4E7; &lt;strong&gt;Gmail Integration&lt;/strong&gt; &amp;mdash; Auto-send application emails and follow-ups&lt;/li&gt;
+                &lt;li&gt;&#x1F517; &lt;strong&gt;LinkedIn Integration&lt;/strong&gt; &amp;mdash; Connect and apply via LinkedIn&lt;/li&gt;
+                &lt;li&gt;&#x1F4CA; &lt;strong&gt;Google Sheets Integration&lt;/strong&gt; &amp;mdash; Track applications in Google Sheets&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class="stats"&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Saved Jobs&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Applied&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Interviews&lt;/div&gt;&lt;/div&gt;
+            &lt;div class="stat-card"&gt;&lt;div class="number"&gt;0&lt;/div&gt;&lt;div class="label"&gt;Rejected&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="grid"&gt;
+            &lt;div class="card"&gt;
+                &lt;h2&gt;&#x1F50D; Job Search Criteria&lt;/h2&gt;
+                &lt;form id="searchForm"&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="jobTitle"&gt;Job Title / Keywords&lt;/label&gt;
+                        &lt;input type="text" id="jobTitle" placeholder="e.g. Software Engineer, Data Analyst"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="location"&gt;Location&lt;/label&gt;
+                        &lt;input type="text" id="location" placeholder="e.g. Remote, New York, Bengaluru"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="experience"&gt;Experience Level&lt;/label&gt;
+                        &lt;select id="experience"&gt;
+                            &lt;option value=""&gt;Select level&lt;/option&gt;
+                            &lt;option&gt;Fresher / Entry Level&lt;/option&gt;
+                            &lt;option&gt;1-3 Years&lt;/option&gt;
+                            &lt;option&gt;3-5 Years&lt;/option&gt;
+                            &lt;option&gt;5-10 Years&lt;/option&gt;
+                            &lt;option&gt;10+ Years&lt;/option&gt;
+                        &lt;/select&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="jobType"&gt;Job Type&lt;/label&gt;
+                        &lt;select id="jobType"&gt;
+                            &lt;option value=""&gt;Select type&lt;/option&gt;
+                            &lt;option&gt;Full-time&lt;/option&gt;
+                            &lt;option&gt;Part-time&lt;/option&gt;
+                            &lt;option&gt;Contract&lt;/option&gt;
+                            &lt;option&gt;Internship&lt;/option&gt;
+                            &lt;option&gt;Remote&lt;/option&gt;
+                        &lt;/select&gt;
+                    &lt;/div&gt;
+                    &lt;button type="submit" class="btn btn-primary"&gt;Search Jobs&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+
+            &lt;div class="card"&gt;
+                &lt;h2&gt;&#x1F4CB; Application Status Tracking&lt;/h2&gt;
+                &lt;form id="statusForm"&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="companyName"&gt;Company Name&lt;/label&gt;
+                        &lt;input type="text" id="companyName" placeholder="e.g. Google, TCS"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="roleApplied"&gt;Role Applied For&lt;/label&gt;
+                        &lt;input type="text" id="roleApplied" placeholder="e.g. Frontend Developer"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="appStatus"&gt;Status&lt;/label&gt;
+                        &lt;select id="appStatus"&gt;
+                            &lt;option&gt;Saved&lt;/option&gt;
+                            &lt;option&gt;Applied&lt;/option&gt;
+                            &lt;option&gt;Pending&lt;/option&gt;
+                            &lt;option&gt;Interview&lt;/option&gt;
+                            &lt;option&gt;Rejected&lt;/option&gt;
+                            &lt;option&gt;Offer Received&lt;/option&gt;
+                        &lt;/select&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="appDate"&gt;Application Date&lt;/label&gt;
+                        &lt;input type="date" id="appDate"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="form-group"&gt;
+                        &lt;label for="appNotes"&gt;Notes&lt;/label&gt;
+                        &lt;input type="text" id="appNotes" placeholder="e.g. Referred by John"&gt;
+                    &lt;/div&gt;
+                    &lt;button type="submit" class="btn btn-success"&gt;Track Application&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="card full-width"&gt;
+            &lt;h2&gt;&#x1F4DD; Saved Jobs&lt;/h2&gt;
+            &lt;div class="empty-state"&gt;
+                &lt;p&gt;No saved jobs yet. Once the job-board search integration is connected, your saved jobs will appear here.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;table id="savedJobsTable" style="display:none;"&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Job Title&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Location&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Date Saved&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody&gt;&lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;div class="card full-width" style="margin-top:24px;"&gt;
+            &lt;h2&gt;&#x1F4C8; Application Tracker&lt;/h2&gt;
+            &lt;div class="empty-state"&gt;
+                &lt;p&gt;No applications tracked yet. Use the form above to start tracking your job applications.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;table id="appTrackerTable" style="display:none;"&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody&gt;&lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // Placeholder interactivity for the static MVP
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Job-board search integration is not connected yet. This feature is planned for a future release.');
+        });
+        document.getElementById('statusForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application tracking will be fully functional once integrations are connected. This is a static MVP demo.');
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
